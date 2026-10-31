@@ -2,7 +2,7 @@
 <!-- codeMeter setup guide: paste this whole file into the WordPress code editor (it is one Custom HTML block).
      Generated from marketing/setup/index.html by build_wordpress.py; edit index.html, not this file.
      Images load from https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/
-     Required files there: codex_login.png, codex_usage_alert.png, codex_usage_normal.png, onboard1.png, portal_setup_claude.png, portal_setup_codex.png, usage_alert.png, usage_normal.png -->
+     Required files there: codex_login.png, fw_2x_wk_5hwk.png, fw_2x_wk_team.png, fw_claude_codex.png, fw_codex.png, fw_weekly_only.png, onboard1.png, portal_setup_both.png, portal_setup_claude.png, portal_setup_claude2.png, portal_setup_codex.png -->
 <style>
 .cmsg{
   --cm-text:#1C1A17; --cm-dim:#57524B; --cm-faint:#8A847B; --cm-line:#E6E1DA; --cm-soft:#F7F5F2;
@@ -146,11 +146,17 @@
   .cmsg dl.cm-keys dd.cm-hold{grid-column:2;border-top:0;padding-top:0;}
   .cmsg dl.cm-keys dt{grid-row:span 2;}
 }
+.cmsg .cm-h2{font-size:1.35rem;font-weight:700;margin:44px 0 6px;padding-top:6px;}
+.cmsg .cm-h2 + p{color:var(--cm-dim);margin:0 0 8px;}
+.cmsg .cm-also{color:var(--cm-dim);margin:-18px 0 30px;font-size:.95rem;}
+.cm-acct{margin:8px 0 6px;font-size:.92em;opacity:.85}
+.cm-acct label{margin-left:8px;white-space:nowrap}
 </style>
 
 <div class="cmsg" id="cmsg">
-  <p class="cm-intro">Pick the service you use, then follow the steps. It takes about five minutes.</p>
+  <p class="cm-intro">codeMeter shows your Claude limits, your OpenAI Codex limits, both on one screen, or two Claude accounts. Pick a guide below and follow the steps. It takes about five minutes.</p>
   <input class="cm-radio" type="radio" name="cmsg-svc" id="cmsg-r-codex" value="codex" checked><input class="cm-radio" type="radio" name="cmsg-svc" id="cmsg-r-claude" value="claude"><div class="cm-switch" role="radiogroup" aria-label="Service"><label for="cmsg-r-codex">OpenAI Codex</label><label for="cmsg-r-claude">Claude Code</label></div>
+  <p class="cm-also">Want two Claude accounts? Pick Claude Code and see <a href="#two-accounts">Two Claude accounts</a>. Claude and Codex together? See <a href="#claude-codex">Claude + Codex</a>.</p>
 
   <div class="cm-body">
 
@@ -179,7 +185,7 @@
               <li>Choose your home Wi-Fi, enter its password, and tap <b>Save</b>.</li>
             </ol>
           </div>
-          <figure class="cm-fig cm-tall"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/portal_setup_codex.png" alt="Setup page with OpenAI Codex selected" width="760" height="1216" loading="lazy"></figure>
+          <figure class="cm-fig cm-tall"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/portal_setup_codex.png" alt="Setup page with OpenAI Codex selected" width="760" height="1324" loading="lazy"></figure>
         </li>
 
         <li class="cm-step">
@@ -201,18 +207,18 @@
         <li class="cm-step">
           <div>
             <h3>You're all set</h3>
-            <p>Your <b>5h limit</b> and <b>Weekly limit</b> appear within seconds and refresh every minute.
+            <p>Your <b>5h limit</b> and <b>Weekly limit</b> appear within seconds and refresh every minute, shown as how much you have left.
             codeMeter now runs on its own; your phone isn't needed.</p>
           </div>
-          <figure class="cm-fig"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/codex_usage_normal.png" alt="codeMeter showing Codex 5h and weekly usage" width="1280" height="960" loading="lazy"></figure>
+          <figure class="cm-fig"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/fw_codex.png" alt="codeMeter showing how much of the Codex 5-hour and weekly limits is left" width="1280" height="960" loading="lazy"></figure>
         </li>
       </ol>
     </section>
 
     <!-- ================= CLAUDE GUIDE ================= -->
     <section class="cm-cl-only" id="claude-guide">
-      <p class="cm-need"><b>You'll need:</b> a Claude Pro or Max plan, a computer with the Claude CLI (once), your phone, and 2.4 GHz Wi-Fi.</p>
-      <p class="cm-note">Team and Enterprise accounts show a monthly usage view instead of the 5-hour and weekly bars.</p>
+      <p class="cm-need"><b>You'll need:</b> a paid Claude plan (Pro, Max, Team or Enterprise), a computer with the Claude CLI (once per account), your phone, and 2.4 GHz Wi-Fi.</p>
+      <p class="cm-note">codeMeter shows the limits your plan has: Weekly, a 5-hour limit if your plan has one, or Monthly on Team and Enterprise. Claude Pro and Max now have a weekly limit only (since October 30, 2026).</p>
 
       <ol class="cm-steps">
         <li class="cm-step cm-noimg">
@@ -239,7 +245,8 @@
             <h3>Choose Claude Code, your Wi-Fi, and paste the token</h3>
             <p>A setup page opens on your phone. If it doesn't, go to <code>http://192.168.4.1</code>.</p>
             <ol>
-              <li>Tap <b>Setup Device</b>. <b>Claude Code</b> is already selected.</li>
+              <li>Tap <b>Setup Device</b>. Under "Which do you use?" <b>Claude Code</b> is already selected.
+              (Two accounts? Tap <b>2 Claude accounts</b> instead; see below.)</li>
               <li>Choose your home Wi-Fi and enter its password.</li>
               <li>Paste the token into <b>Claude token</b> and tap <b>Save</b>.</li>
             </ol>
@@ -251,6 +258,7 @@
                 leave the token box empty.</p>
                 <div class="cm-qrgrid">
                   <div>
+                    <div class="cm-acct">Setting up 2 Claude accounts? This token is for <label><input type="radio" name="cmsg-acct" value="1" checked> account 1</label> <label><input type="radio" name="cmsg-acct" value="2"> account 2</label></div>
                     <textarea id="cmsg-token" placeholder="sk-ant-oat01-..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Claude token"></textarea>
                     <div class="cm-warn" id="cmsg-warn" role="status"></div>
                     <p class="cm-private">Made in your browser. The token is never uploaded.</p>
@@ -263,16 +271,90 @@
               </div>
             </details>
           </div>
-          <figure class="cm-fig cm-tall"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/portal_setup_claude.png" alt="Setup page with Claude Code selected and the Claude token box" width="760" height="1519" loading="lazy"></figure>
+          <figure class="cm-fig cm-tall"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/portal_setup_claude.png" alt="Setup page with Claude Code selected and the Claude token box" width="760" height="1624" loading="lazy"></figure>
         </li>
 
         <li class="cm-step">
           <div>
             <h3>You're all set</h3>
-            <p>codeMeter restarts and shows your <b>Session (5h)</b> and <b>Weekly (7d)</b> usage within about a
-            minute, refreshing every minute. It now runs on its own.</p>
+            <p>codeMeter restarts and your limits appear within about 30 seconds, then update every minute. You see
+            a line for each limit your plan has: 5-hour, Weekly or Monthly. On Pro and Max that is one large
+            Weekly card. It now runs on its own.</p>
           </div>
-          <figure class="cm-fig"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/usage_normal.png" alt="codeMeter showing Claude session and weekly usage" width="1280" height="960" loading="lazy"></figure>
+          <figure class="cm-fig"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/fw_weekly_only.png" alt="codeMeter showing a Claude weekly limit with its reset time and pace" width="1280" height="960" loading="lazy"></figure>
+        </li>
+      </ol>
+
+      <h2 class="cm-h2" id="two-accounts">Two Claude accounts</h2>
+      <p>Show two Claude accounts on one screen, say Personal and Work. Each gets its own card with its name,
+      reset times and countdowns. You need a paid plan for each account.</p>
+      <ol class="cm-steps">
+        <li class="cm-step">
+          <div>
+            <h3>Pick 2 Claude accounts</h3>
+            <p>Follow steps 1 and 2 above, then on the device's setup page tap <b>Setup Device</b> and choose
+            <b>2 Claude accounts</b>.</p>
+          </div>
+          <figure class="cm-fig cm-tall"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/portal_setup_claude2.png" alt="Setup page with 2 Claude accounts selected, two name boxes and two token boxes" width="760" height="2304" loading="lazy"></figure>
+        </li>
+
+        <li class="cm-step cm-noimg">
+          <div>
+            <h3>Get a token for each account</h3>
+            <p>On your computer, sign in to your first Claude account and run <code>claude setup-token</code>.
+            Paste that token in <b>Claude token</b>. Then sign in to your second account, run it again, and paste
+            the new token under <b>Second account</b>.</p>
+            <p>Using the QR helper in step 3 above? Paste the first token, choose <b>account 1</b>, and scan. Then
+            paste the second token, choose <b>account 2</b>, and scan again.</p>
+          </div>
+        </li>
+
+        <li class="cm-step">
+          <div>
+            <h3>Name them and save</h3>
+            <p>Add a name for each account if you like (up to 10 characters, like Personal and Work). Left blank,
+            they read Claude 1 and Claude 2. Choose your Wi-Fi and tap <b>Save</b>.</p>
+            <p>The screen shows one card per account, with a line for each limit that account's plan has.</p>
+          </div>
+          <figure class="cm-fig"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/fw_2x_wk_5hwk.png" alt="codeMeter showing two named Claude accounts, Personal and Work, each with its own limits" width="1280" height="960" loading="lazy"></figure>
+        </li>
+      </ol>
+      <p class="cm-note">Already have a codeMeter? Hold <b>B</b> about 7 seconds to open the setup page again, then
+      follow these steps. Your Wi-Fi and names are kept. If you don't see <b>2 Claude accounts</b>, leave it plugged
+      in for a while so it can update itself, then try again.</p>
+    </section>
+
+    <!-- ================= CLAUDE + CODEX (shown with either guide) ================= -->
+    <section id="claude-codex">
+      <h2 class="cm-h2">Claude + Codex</h2>
+      <p>Show Claude and OpenAI Codex on one screen: Claude in orange, Codex in blue. You need a paid plan for
+      each, and a computer once for the Claude token.</p>
+      <ol class="cm-steps">
+        <li class="cm-step">
+          <div>
+            <h3>Pick Claude + Codex</h3>
+            <p>Run <code>claude setup-token</code> on your computer and copy the token. Plug in codeMeter, join its
+            Wi-Fi, tap <b>Setup Device</b>, and choose <b>Claude + Codex</b>.</p>
+          </div>
+          <figure class="cm-fig cm-tall"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/portal_setup_both.png" alt="Setup page with Claude + Codex selected" width="760" height="2108" loading="lazy"></figure>
+        </li>
+
+        <li class="cm-step cm-noimg">
+          <div>
+            <h3>Paste your Claude token and save</h3>
+            <p>Paste the token, add names if you like (up to 10 characters; left blank they read Claude and Codex),
+            choose your Wi-Fi, and tap <b>Save</b>.</p>
+          </div>
+        </li>
+
+        <li class="cm-step">
+          <div>
+            <h3>Sign in to ChatGPT with the code on the screen</h3>
+            <p>codeMeter restarts and shows a blue <b>SIGN IN</b> screen. Open
+            <a href="https://auth.openai.com/codex/device" target="_blank" rel="noopener">auth.openai.com/codex/device</a>
+            on your phone, sign in, and type the code. Both cards fill in within about a minute.</p>
+          </div>
+          <figure class="cm-fig"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/fw_claude_codex.png" alt="codeMeter showing a Claude card above a Codex card" width="1280" height="960" loading="lazy"></figure>
         </li>
       </ol>
     </section>
@@ -284,7 +366,10 @@
         <summary>Reading the screen</summary>
         <div class="cm-secbody cm-split">
           <div>
-            <p>The top card is your 5-hour window, the bottom card your weekly window: percentage used, a bar, and when it resets.</p>
+            <p class="cm-cx-only">The top card is your 5-hour limit, the bottom card your weekly limit: how much is left, a bar, and when it resets.</p>
+            <p class="cm-cl-only">One card per account, titled with its name. Under it, a line for each limit its plan
+            has: <b>5-hour</b>, <b>Weekly</b> or <b>Monthly</b> (Team and Enterprise), with the percentage used, a bar,
+            and when it resets. Pro and Max show Weekly only.</p>
             <p>The bar never changes color. Pace shows in the <b>percentage</b>, the <b>card outline and corner dot</b>,
             and the <b>thin time line</b> under the bar:</p>
             <ul>
@@ -295,8 +380,8 @@
             <p>The small dot at the top right is the connection: <span class="cm-dot cm-g"></span>green OK,
             <span class="cm-dot cm-a"></span>amber connecting or rate-limited, <span class="cm-dot cm-r"></span>red error.</p>
           </div>
-          <figure class="cm-fig cm-cx-only"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/codex_usage_alert.png" alt="Codex screen with the 5h card red and weekly card amber" width="1280" height="960" loading="lazy"></figure>
-          <figure class="cm-fig cm-cl-only"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/usage_alert.png" alt="Claude screen with the session card red and weekly card amber" width="1280" height="960" loading="lazy"></figure>
+          <figure class="cm-fig cm-cx-only"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/fw_codex.png" alt="Codex screen with 5-hour and weekly cards" width="1280" height="960" loading="lazy"></figure>
+          <figure class="cm-fig cm-cl-only"><img src="https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/codemeter-setup/fw_2x_wk_team.png" alt="Claude screen with a Personal weekly limit and a team account's monthly limit" width="1280" height="960" loading="lazy"></figure>
         </div>
       </details>
 
@@ -306,8 +391,8 @@
           <dl class="cm-keys">
             <span class="cm-kh"></span><span class="cm-kh">Tap</span><span class="cm-kh">Hold</span>
             <dt>A</dt><dd class="cm-tap">Light / dark</dd><dd class="cm-hold">Status screen</dd>
-            <dt>B</dt><dd class="cm-tap">Brightness</dd><dd class="cm-hold">About 7 s: log in again<small>The screen says 5 s; keep holding past RE-ONBOARD. Wi-Fi is kept.</small></dd>
-            <dt>C</dt><dd class="cm-tap">Screen on / off</dd><dd class="cm-hold">About 7 s: factory reset<small>Keep holding past RESET. Use this to switch service.</small></dd>
+            <dt>B</dt><dd class="cm-tap">Brightness</dd><dd class="cm-hold">About 7 s: set it up again<small>Keep holding past RE-ONBOARD. Wi-Fi and names are kept. On Claude this opens the setup page, where you can add a second account or change names.</small></dd>
+            <dt>C</dt><dd class="cm-tap">Screen on / off</dd><dd class="cm-hold">About 7 s: factory reset<small>Keep holding past RESET. Erases everything, Wi-Fi included.</small></dd>
           </dl>
           <p>Let go early to cancel a hold.</p>
         </div>
@@ -339,20 +424,26 @@
           <div class="cm-cl-only">
             <h3>"Claude login expired"</h3>
             <p>Hold <b>B</b> about 7 s. The codeMeter-XXXXXX Wi-Fi comes back: run <code>claude setup-token</code>
-            again and paste the new token. Your Wi-Fi is kept.</p>
+            again and paste the new token. Your Wi-Fi and names are kept. With two accounts, have a fresh token
+            for each ready; only the expired account's card stops updating until then.</p>
+
+            <h3>I don't see "2 Claude accounts"</h3>
+            <p>Your codeMeter needs the latest update, which installs itself. Leave it plugged in and on Wi-Fi for
+            a while, then hold <b>B</b> about 7 s and look again.</p>
 
             <h3>Bars stay blank</h3>
-            <p>Check that you have a Pro or Max plan, and that an ad blocker isn't blocking <code>api.anthropic.com</code>.</p>
+            <p>Check that you have a paid plan (Pro, Max, Team or Enterprise), and that an ad blocker isn't blocking <code>api.anthropic.com</code>.</p>
           </div>
 
           <h3>The clock shows the wrong time</h3>
           <p>The time zone comes from <code>ip-api.com</code>. Allow it in your ad blocker, then unplug and replug codeMeter.</p>
 
-          <h3>Switch to the other service</h3>
-          <p>Hold <b>C</b> about 7 s to reset, then set up again and pick the other service.</p>
+          <h3>Change what it shows</h3>
+          <p>On a Claude codeMeter, hold <b>B</b> about 7 s and pick a different choice on the setup page. From any
+          setup you can also hold <b>C</b> about 7 s to reset, then set it up again from the start.</p>
 
           <h3>Won't start at all</h3>
-          <p>Updates install themselves. For a USB recovery, use
+          <p>Free updates install themselves over Wi-Fi. For a USB recovery, use
           <a href="https://bricekevin.github.io/fw/" target="_blank" rel="noopener">bricekevin.github.io/fw</a> in Chrome or Edge on a computer, or email us.</p>
         </div>
       </details>
@@ -2689,9 +2780,14 @@ window.cmsgQRCode = qrcode;
   function sync() { root.setAttribute("data-svc", rClaude.checked ? "claude" : "codex"); }
   function fromHash() {
     var h = (location.hash || "").replace("#", "").toLowerCase();
-    if (h === "claude") rClaude.checked = true;
+    // #two-accounts lives in the Claude guide: switch to it, then scroll there.
+    if (h === "claude" || h === "two-accounts") rClaude.checked = true;
     else if (h === "codex" || h === "") rCodex.checked = true;
     sync();
+    if (h === "two-accounts" || h === "claude-codex") {
+      var t = document.getElementById(h);
+      if (t && t.scrollIntoView) setTimeout(function () { t.scrollIntoView(); }, 0);
+    }
   }
   function toHash() {
     var svc = rClaude.checked ? "claude" : "codex";
@@ -2765,19 +2861,26 @@ window.cmsgQRCode = qrcode;
     if (!cred.kind) {
       warnEl.textContent = "That doesn't look like a Claude token (it should start with “sk-ant-”).";
     }
-    var url = DEVICE_URL + "?t=" + encodeURIComponent(cred.token);
+    // Account 2 of a two-Claude device (ADR 018) goes to its own slot.
+    var pick = document.querySelector("input[name=cmsg-acct]:checked");
+    var second = pick && pick.value === "2" && cred.kind === "claude";
+    var url = DEVICE_URL + "?t=" + encodeURIComponent(cred.token) +
+              (second ? "&s=2" : "");
     try {
       var qr = makeQR(0, "L");
       qr.addData(url);
       qr.make();
       qrEl.className = "cm-qr";
       qrEl.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
-      capEl.textContent = "Scan with a phone on the codeMeter Wi-Fi.";
+      capEl.textContent = (second ? "Account 2. " : "") +
+                          "Scan with a phone on the codeMeter Wi-Fi.";
     } catch (e) {
       showEmpty("Too long for a QR. Re-run the command.");
     }
   }
   tokenEl.addEventListener("input", render);
+  Array.prototype.forEach.call(document.querySelectorAll("input[name=cmsg-acct]"),
+    function (r) { r.addEventListener("change", render); });
   render();
 })();
 </script>
