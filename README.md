@@ -1,3 +1,152 @@
-# Social Meter listing images
+# sm-listing-img: listing images and feeds
 
-Public image host for Amazon listings (jsDelivr CDN / GitHub Pages).
+Public image host and feed archive for the Social Meter, codeMeter, Sports Meter and
+Stock & Crypto Price Display listings on Amazon (FBM flat files and FBA) and the
+WooCommerce store. Images are served straight from this repo; nothing here is built.
+
+## URLs
+
+| What | URL pattern |
+|---|---|
+| Any file (jsDelivr CDN, used in every feed) | `https://cdn.jsdelivr.net/gh/bricekevin/sm-listing-img@main/<path>` e.g. `.../@main/youtube/main.jpg` |
+| FBA review page (GitHub Pages) | https://bricekevin.github.io/sm-listing-img/fba/ |
+| Any file on Pages | `https://bricekevin.github.io/sm-listing-img/<path>` |
+
+### Rule: a replaced image gets a new filename
+
+`@main` is a branch URL, and jsDelivr caches branch URLs (hours to days), as do Amazon
+and WooCommerce once they fetch an image. Overwriting `youtube/main.jpg` in place does
+**not** reliably change what a listing shows. When an image changes:
+
+1. Commit it under a **new filename** (e.g. `main-v2.jpg`, `02-hero-v3.jpg`).
+2. Point the feed / listing at the new name and re-upload it.
+3. Leave the old file in place until no live listing uses it.
+
+(The FBA v2 refresh on 2026-10-17 overwrote some files in place, e.g.
+`fba/*/01-main.jpg`; those uploads were made by hand, so check the live listing if one
+looks stale.)
+
+## Folders
+
+### Social Meter per-platform image sets (23 images each)
+
+One folder per platform the Social Meter can show. Every folder holds the same 23 files:
+
+| File | Shot |
+|---|---|
+| `main.jpg`, `main-zoom.jpg` | Primary (black, USB-C); `-zoom` is the 20% zoomed primary used on WooCommerce |
+| `studio-sq.jpg`, `studio-ang.jpg` | Studio shots, square and angled |
+| `out1.jpg`, `out2.jpg`, `out3.jpg` | Lifestyle / in-use shots |
+| `standard.jpg`, `allday.jpg` | Standard-battery shot, all-day battery callout |
+| `<finish>-<power>.jpg` | Finish x power composites: finishes black, glow, gold, orange, rainbow, red, wood; power `usb` (SKU `USBC`), `standard` (`STDB`), `jumbo` (`ADB`) |
+
+**Image order on Amazon** (main_image_url, then other_image_url1..7):
+`main` (or the SKU's finish composite), `studio-sq`, `studio-ang`, `out1`, `out2`, `out3`, `standard`, `allday`.
+Finish-level SKUs (`sm_individual_create.txt`) use 6: composite, `studio-sq`, `studio-ang`, `out1`-`out3`.
+
+**Image order on WooCommerce** (parent product gallery): `main-zoom`, the 14 finish
+composites (usb, then standard, then jumbo), `studio-sq`, `studio-ang`, `out1`-`out3`.
+Each variation uses its own composite.
+
+| Folder | Platform | Where it is used |
+|---|---|---|
+| `youtube/` | YouTube subscribers | Amazon (all SMV feeds), WooCommerce `woo_youtube.csv` |
+| `twitch/` | Twitch viewers | Amazon, WooCommerce `woo_batch12.csv` |
+| `spotify/` | Spotify followers | Amazon (`sm_spotify_relist.txt`), WooCommerce batch12 |
+| `bluesky/` | Bluesky followers | Amazon, WooCommerce batch12 |
+| `mastodon/` | Mastodon followers | Amazon, WooCommerce batch12 |
+| `github/` | GitHub followers | Amazon, WooCommerce batch12 |
+| `npm/` | npm downloads | Amazon, WooCommerce batch12 |
+| `dockerhub/` | Docker Hub pulls (SKU `DOCKER`) | Amazon, WooCommerce batch12 |
+| `discord/` | Discord members | Amazon, WooCommerce batch12 |
+| `steam/` | Steam players | Amazon, WooCommerce batch12 |
+| `shopify/` | Shopify store orders | Amazon, WooCommerce batch12 |
+| `etsy/` | Etsy shop sales | Amazon, WooCommerce batch12 |
+| `reddit/` | Subreddit members | Amazon, WooCommerce batch12 |
+| `telegram/` | Telegram | Images only (added 2026-09-12); no feed in this repo |
+| `kick/` | Kick | Images only (2026-09-12); no feed in this repo |
+| `youtube_live/` | YouTube Live viewers | Images only (2026-09-12); no feed in this repo |
+| `roblox/` | Roblox | Images only (2026-09-12); no feed in this repo |
+| `lastfm/` | Last.fm | Images only (2026-09-12); no feed in this repo |
+| `wikipedia/` | Wikipedia | Images only (2026-09-12); no feed in this repo |
+| `discourse/` | Discourse | Images only (2026-09-12); no feed in this repo |
+| `minecraft/` | Minecraft | Images only (2026-09-12); no feed in this repo |
+
+The `sm_general*` Amazon listing (multi-platform "Social Meter") has no folder of its
+own: its gallery is one composite from each of youtube, twitch, github, discord,
+reddit, etsy, steam, bluesky, npm (in that order).
+
+### Other folders
+
+| Folder | Product / channel | Contents and order |
+|---|---|---|
+| `generic/` | Social Meter, brand-neutral (2026-07-06) | 15 brand-splash finish composites + `main.jpg`. No feed in this repo points at it (`woo_generic.csv` uses the platform folders' images instead). |
+| `codemeter-codex/` | codeMeter, OpenAI Codex edition, WooCommerce (2026-09-14) | Same finish composites as a platform folder plus `main-white-<color>-<power>.jpg` white-background primaries, `hero-blue`, `alert`, `blue-alert`, `login`, `pace`, `desk-evening`, `home-office`. Used by `woo_codex.csv`. |
+| `codemeter-setup/` | codeMeter setup page on the WooCommerce site (WordPress) | `wordpress.html`: the setup page body, pasted into a WordPress Custom HTML (`wp:html`) block. PNG screens: device screens (`codex_*`, `usage_*`, `wifi_error`, `onboard*`), portal setup screens (`portal_setup_*`), firmware 0.5.0 setup choices (`fw_*`, 2026-10-31). The page loads these from the CDN. |
+| `fba/` | Amazon FBA listings, review page on Pages | `index.html` is the review page (titles, bullets, search terms, gallery, video). One subfolder per listing, see below. |
+| `feed/` | Amazon flat files, Inventory Loader, WooCommerce CSV imports | See Feeds. |
+
+### `fba/` galleries (Amazon FBA, 2026-10-17)
+
+Each listing has 9 slides `01`-`09` (Amazon gallery order) plus `video.mp4`. The current
+(v2) set is what `fba/index.html` shows:
+
+| Subfolder | Listing | Current gallery (01 to 09) |
+|---|---|---|
+| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen`, `04-services`, `05-scene-alert`, `06-setup`, `07-scene-codex`, `08-scene-private`, `09-box` |
+| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms`, `04-screen`, `05-scene-steam`, `06-setup`, `07-scene-stream`, `08-scene-creator`, `09-box` |
+| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen`, `04-sports`, `05-scene-living`, `06-setup`, `07-scene-gameday`, `08-scene-mancave`, `09-box` |
+| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main`, `02-hero`, `03-screen`, `04-assets`, `05-scene-monitors`, `06-setup`, `07-scene-evening`, `08-scene-gift`, `09-box` |
+
+Superseded v1 slides still in the repo (not on the review page): codemeter
+`05-alerts`, `07-scene-desk`, `08-box`, `09-gift`; socialmeter `03-screen`, `04-steam`,
+`05-platforms`, `06-scene-stream`, `07-setup`, `08-box`, `09-gift`; sportsmeter
+`05-gameday`, `06-scene-living`, `07-setup`, `08-box`, `09-gift`.
+
+## Feeds (`feed/`)
+
+Dates are the commit date from `git log` (the day the file was made for upload; the
+exact upload time to Seller Central / WordPress is not recorded). Status is read from
+the history: **current** = the latest feed for those SKUs; **superseded** = replaced
+by a later feed; **one-off** = a fix that has been applied and should not be re-sent.
+
+SKU scheme: `SMV-<PLATFORM>-<FINISH>-<POWER>` (Social Meter), `SMV-GEN-...` (general
+multi-platform), `CMX-CODEX` (codeMeter Codex). Power: `USBC` $119, `STDB` $139,
+`ADB` (jumbo) $149.
+
+### Amazon (Seller Central, US marketplace, "Social Meter" FBM listings)
+
+| File | Format | Purpose | Date | Status |
+|---|---|---|---|---|
+| `social_meter_LCD_images.txt` | Flat file | First upload: 13 parent listings + 39 children (`SMV-<PLATFORM>-PARENT`, `-USBC/-STDB/-ADB`), SizeName variations | 2026-07-05 | Superseded |
+| `social_meter_LCD_style.txt` | Flat file | Same 52 SKUs re-sent as StyleName variations | 2026-07-05 | Superseded |
+| `social_meter_LCD_flat.txt` | Flat file | 39 standalone SKUs, no parents; offer activation, name-leading titles | 2026-07-05 | Superseded (deleted by `sm_individual_delete.txt`) |
+| `social_meter_LCD_shopify.txt` | Flat file | Brand-neutral "Live Sales Tracker" for the 3 `SMV-SHOPIFY-*` SKUs | 2026-07-05 | Superseded (deleted by `sm_individual_delete.txt`) |
+| `sm_individual_create.txt` | Flat file | 195 finish x power products (13 platforms x 15), titles without "Stand" (fixes error 18367 ITEM_STAND reclassification and 90248 is_inventory_available) | 2026-07-05 | Current |
+| `sm_individual_delete.txt` | Flat file, `update_delete=Delete` | Deletes the 39 older `SMV-<PLATFORM>-<POWER>` SKUs | 2026-07-05 | One-off |
+| `sm_individual_quantity.txt` | Flat file, `PartialUpdate` | Sets quantity on the 195 SKUs | 2026-07-05 | Superseded by `sm_inventory_loader.txt` |
+| `sm_inventory_loader.txt` | Inventory Loader | Price + quantity 100 for the 195 SKUs | 2026-07-06 | Current |
+| `sm_spotify_relist.txt` | Flat file | Re-lists the 15 Spotify SKUs with a generic title (no trademark in title) | 2026-07-06 | Current (overrides the Spotify rows in `sm_individual_create.txt`) |
+| `sm_general.txt` | Flat file | 15 general multi-platform "Social Meter" SKUs (`SMV-GEN-*`), 9-platform gallery | 2026-07-06 | Current |
+| `sm_general_inventory.txt` | Inventory Loader | Price + quantity for the 15 `SMV-GEN-*` SKUs | 2026-07-06 | Current |
+| `sm_general_fix4.txt` | Flat file | Re-sends 4 straggler `SMV-GEN-*` SKUs, reduced to 4 images | 2026-07-06 | One-off |
+
+FBA listings (`fba/`) were set up by hand in Seller Central from the review page; there
+is no flat file for them here.
+
+### WooCommerce (WordPress store, Products > Import)
+
+| File | Purpose | Date | Status |
+|---|---|---|---|
+| `woo_youtube.csv` | `SMV-YOUTUBE` variable product + 15 variations, SEO copy | 2026-07-06 | Current |
+| `woo_batch12.csv` | The other 12 platforms (twitch, spotify, bluesky, mastodon, github, npm, dockerhub, discord, steam, shopify, etsy, reddit), 16 rows each | 2026-07-06 | Current |
+| `woo_generic.csv` | `SMV-GENERIC` "Social Media Counter" + 15 variations | 2026-07-06 | Current |
+| `woo_categoryfix.csv` | Moves product IDs 7384, 473, 319, 324 to "Smart Devices" | 2026-07-06 | One-off |
+| `woo_codex.csv` | `CMX-CODEX` codeMeter Codex product + variations (copy names OpenAI and ChatGPT) | 2026-09-14 | Current |
+| `woo_codex.seo.json` | AIOSEO focus keyphrase / meta for `CMX-CODEX` (set via the AIOSEO REST API, not the importer) | 2026-09-14 | Current |
+
+## Next relist checklist
+
+1. Start from the **Current** feeds above, not the superseded ones.
+2. Changed an image? New filename, then update the feed (see the rule above).
+3. After uploading, add the feed and its date to the table here in the same commit.
