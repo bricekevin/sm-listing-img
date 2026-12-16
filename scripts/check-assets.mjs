@@ -8,13 +8,15 @@ import { pathToFileURL } from 'node:url';
 const MB = 1_000_000;
 // Limits, checked 2026-12-15.
 // documented: https://github.com/jsdelivr/jsdelivr#restrictions
-// enforced: the 403 body from https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main
-export const LIMITS = { enforced: 50 * MB, documented: 150 * MB, file: 20 * MB };
+// A maintainer says existing GitHub files are served whatever the repo size and the
+// 50 MB cap is on file listings only: https://github.com/jsdelivr/jsdelivr/issues/18544
+export const LIMITS = { documented: 150 * MB, file: 20 * MB };
 const WARN_AT = 0.9;
 
 const HOSTED =
   /https?:\/\/(?:cdn\.jsdelivr\.net\/gh\/bricekevin\/sm-listing-img(?:@[^/\s"'<>]+)?|bricekevin\.github\.io\/sm-listing-img)\/([^\s"'<>()|,\\`]*)/g;
 const ATTRIBUTE = /\b(?:src|href|poster)\s*=\s*["']([^"']+)["']/g;
+const MARKDOWN_LINK = /\]\(\s*<?([^)\s>]+)/g;
 
 /** Repo paths that `text`, the content of `file`, points at. */
 export function references(file, text) {
@@ -25,8 +27,9 @@ export function references(file, text) {
     if (path && !path.endsWith('/')) found.push(decodeURIComponent(path));
   };
   for (const [, path] of text.matchAll(HOSTED)) add(path);
-  if (file.endsWith('.html')) {
-    for (const [, value] of text.matchAll(ATTRIBUTE)) {
+  const relative = file.endsWith('.html') ? ATTRIBUTE : file.endsWith('.md') ? MARKDOWN_LINK : null;
+  if (relative) {
+    for (const [, value] of text.matchAll(relative)) {
       // Absolute URLs, site-root paths and anchors are not repo-relative.
       if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(value)) continue;
       const path = value.split(/[?#]/)[0];
@@ -41,18 +44,16 @@ export function sizeReport(sizes) {
   const total = [...sizes.values()].reduce((sum, size) => sum + size, 0);
   const lines = [`Tracked files: ${sizes.size}, ${(total / MB).toFixed(1)} MB`];
   const warnings = [];
-  for (const name of ['enforced', 'documented']) {
-    const limit = LIMITS[name];
-    const room = (limit - total) / MB;
-    lines.push(
-      `jsDelivr ${name} limit ${limit / MB} MB: ${((total / limit) * 100).toFixed(0)}% used, ` +
-        (room >= 0 ? `${room.toFixed(1)} MB left` : `${(-room).toFixed(1)} MB over`),
+  const limit = LIMITS.documented;
+  const room = (limit - total) / MB;
+  lines.push(
+    `jsDelivr documented package limit ${limit / MB} MB: ${((total / limit) * 100).toFixed(0)}% used, ` +
+      (room >= 0 ? `${room.toFixed(1)} MB left` : `${(-room).toFixed(1)} MB over`),
+  );
+  if (total >= limit * WARN_AT) {
+    warnings.push(
+      `Repo is ${(total / MB).toFixed(1)} MB, ${total > limit ? 'over' : 'near'} the documented jsDelivr limit of ${limit / MB} MB`,
     );
-    if (total >= limit * WARN_AT) {
-      warnings.push(
-        `Repo is ${(total / MB).toFixed(1)} MB, ${total > limit ? 'over' : 'near'} the ${name} jsDelivr limit of ${limit / MB} MB`,
-      );
-    }
   }
   for (const [path, size] of sizes) {
     if (size >= LIMITS.file * WARN_AT) {

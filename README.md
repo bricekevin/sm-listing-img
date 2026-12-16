@@ -28,21 +28,24 @@ looks stale.)
 
 ## Size limit and headroom
 
-As of 2026-12-15 the tracked files are **136.8 MB** and the repo is **over the limit
-jsDelivr is enforcing**:
+As of 2026-12-15 the tracked files are **136.9 MB**, **13.1 MB** under the documented
+150 MB. The new-filename rule means the repo only grows.
 
-| Limit | Source | Headroom |
+| Limit | Source | Status |
 |---|---|---|
-| 50 MB per package (enforced) | the 403 body from [data.jsdelivr.com](https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main): "Package size exceeded the configured limit of 50 MB." | **none: 86.8 MB over** |
-| 150 MB per package, 20 MB per file (documented) | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 13.2 MB; largest file is 8.8 MB |
+| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 13.1 MB left; largest file 8.8 MB |
+| 50 MB, file listing API | [data.jsdelivr.com](https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main) answers 403 for this repo | over; no feed uses the listing |
 
-Over the limit, files jsDelivr has already cached keep serving, but others can return
-403 (seen 2026-12-15). The same paths are served by GitHub Pages. Adding images makes
-this worse, and the new-filename rule means the repo only grows.
+A jsDelivr maintainer [wrote in 2023](https://github.com/jsdelivr/jsdelivr/issues/18544)
+that 150 MB applies to npm and that existing GitHub files are served whatever the repo
+size. Their README does not say so, so treat 150 MB as the number to stay under. On
+2026-12-15 one sweep got 403 "Package size exceeded the configured limit of 50 MB" on
+30 of 338 image URLs; a sweep later the same day got 200 on all of them. The same paths
+are also served by GitHub Pages.
 
 The `assets` workflow (`node scripts/check-assets.mjs`) fails when a feed, page or this
 README points at a file that is not in the repo, and reports the current size against
-both limits (a warning, not a failure).
+the documented limit (a warning, not a failure).
 
 ## Folders
 

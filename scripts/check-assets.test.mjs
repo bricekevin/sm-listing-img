@@ -14,9 +14,14 @@ test('resolves relative HTML attributes against the file, skips the rest', () =>
   assert.deepEqual(references('fba/index.html', html), ['fba/c/1.jpg', 'fba/p.jpg']);
 });
 
+test('resolves relative Markdown links', () => {
+  const md = '![x](youtube/a.jpg) [y](https://example.com) [z](#top)';
+  assert.deepEqual(references('README.md', md), ['youtube/a.jpg']);
+});
+
 test('warns near a limit and on a large file, not below', () => {
   assert.deepEqual(sizeReport(new Map([['a', 1000]])).warnings, []);
   assert.equal(sizeReport(new Map([['a', LIMITS.file]])).warnings.length, 1);
   const many = new Map(Array.from({ length: 10 }, (_, i) => [`f${i}`, 14_000_000]));
-  assert.equal(sizeReport(many).warnings.length, 2);
+  assert.equal(sizeReport(many).warnings.length, 1);
 });

@@ -1,8 +1,8 @@
 # Lessons
 
-## 2026-12-15 — a documented service limit was not the enforced one
-- **cue**: a task sizes, warns or plans against a limit of a hosted service (CDN, API, store) taken from its docs
-- **lesson**: ask the live service about your own resource before writing the number down (for jsDelivr: GET `https://data.jsdelivr.com/v1/packages/gh/<user>/<repo>@<ref>`), and sweep real URLs for errors
+## 2026-12-15 — one failed sweep was read as a standing outage
+- **cue**: a live probe of a hosted service (CDN, API) returns errors that would change the plan or be filed as a bug
+- **lesson**: before writing the conclusion down, repeat the probe a few minutes later and search the vendor's issue tracker for a maintainer statement about that error
 - **component**: a pack skill on external-service checks
-- **evidence**: jsDelivr's README says 150 MB; the data API answered 403 "limit of 50 MB" for this repo, and 30 of 339 URLs failed a HEAD sweep (plan stage, qmxozbqt592fd1b)
-- **confidence**: high for this repo, both answers observed the same day
+- **evidence**: 30 of 339 jsDelivr URLs failed a HEAD sweep with a 50 MB package error; README and a finding were written on it; review pointed to jsdelivr/jsdelivr#18544 (50 MB is for listings only) and a second sweep got 338 of 338 at 200 (PR 2)
+- **confidence**: medium, the cause of the transient 403s is unknown
