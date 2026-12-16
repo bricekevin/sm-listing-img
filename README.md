@@ -124,6 +124,12 @@ Superseded v1 slides still in the repo (not on the review page): codemeter
 `05-platforms`, `06-scene-stream`, `07-setup`, `08-box`, `09-gift`; sportsmeter
 `05-gameday`, `06-scene-living`, `07-setup`, `08-box`, `09-gift`.
 
+On 2026-12-16, 17 slides were patched **in place** (grey capture square in the bottom-right
+corner; doubled word on `pricedisplay/09-box`): these galleries are uploaded to Amazon by
+hand and no feed links them, so the filenames stayed. A rebuild from
+`theClaw/marketing/fba/build_gallery.py` must not bring either defect back. The videos were
+not re-rendered.
+
 ## Feeds (`feed/`)
 
 Dates are the commit date from `git log` (the day the file was made for upload; the
