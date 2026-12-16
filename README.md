@@ -26,6 +26,24 @@ and WooCommerce once they fetch an image. Overwriting `youtube/main.jpg` in plac
 `fba/*/01-main.jpg`; those uploads were made by hand, so check the live listing if one
 looks stale.)
 
+## Size limit and headroom
+
+As of 2026-12-15 the tracked files are **136.8 MB** and the repo is **over the limit
+jsDelivr is enforcing**:
+
+| Limit | Source | Headroom |
+|---|---|---|
+| 50 MB per package (enforced) | the 403 body from [data.jsdelivr.com](https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main): "Package size exceeded the configured limit of 50 MB." | **none: 86.8 MB over** |
+| 150 MB per package, 20 MB per file (documented) | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 13.2 MB; largest file is 8.8 MB |
+
+Over the limit, files jsDelivr has already cached keep serving, but others can return
+403 (seen 2026-12-15). The same paths are served by GitHub Pages. Adding images makes
+this worse, and the new-filename rule means the repo only grows.
+
+The `assets` workflow (`node scripts/check-assets.mjs`) fails when a feed, page or this
+README points at a file that is not in the repo, and reports the current size against
+both limits (a warning, not a failure).
+
 ## Folders
 
 ### Social Meter per-platform image sets (23 images each)
