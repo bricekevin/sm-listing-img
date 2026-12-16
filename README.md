@@ -114,10 +114,10 @@ Each listing has 9 slides `01`-`09` (Amazon gallery order) plus `video.mp4`. The
 
 | Subfolder | Listing | Current gallery (01 to 09) |
 |---|---|---|
-| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen`, `04-services`, `05-scene-alert`, `06-setup`, `07-scene-codex`, `08-scene-private`, `09-box` |
-| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms`, `04-screen`, `05-scene-steam`, `06-setup`, `07-scene-stream`, `08-scene-creator`, `09-box` |
-| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen`, `04-sports`, `05-scene-living`, `06-setup`, `07-scene-gameday`, `08-scene-mancave`, `09-box` |
-| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main`, `02-hero`, `03-screen`, `04-assets`, `05-scene-monitors`, `06-setup`, `07-scene-evening`, `08-scene-gift`, `09-box` |
+| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen-v2`, `04-services`, `05-scene-alert`, `06-setup`, `07-scene-codex`, `08-scene-private`, `09-box` |
+| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms`, `04-screen-v2`, `05-scene-steam`, `06-setup`, `07-scene-stream`, `08-scene-creator`, `09-box` |
+| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen-v2`, `04-sports`, `05-scene-living`, `06-setup`, `07-scene-gameday`, `08-scene-mancave`, `09-box` |
+| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main`, `02-hero`, `03-screen-v2`, `04-assets`, `05-scene-monitors`, `06-setup`, `07-scene-evening`, `08-scene-gift`, `09-box` |
 
 Superseded v1 slides still in the repo (not on the review page): codemeter
 `05-alerts`, `07-scene-desk`, `08-box`, `09-gift`; socialmeter `03-screen`, `04-steam`,
