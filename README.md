@@ -114,15 +114,23 @@ Each listing has 9 slides `01`-`09` (Amazon gallery order) plus `video.mp4`. The
 
 | Subfolder | Listing | Current gallery (01 to 09) |
 |---|---|---|
-| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen-v2`, `04-services`, `05-scene-alert`, `06-setup`, `07-scene-codex`, `08-scene-private`, `09-box` |
-| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms`, `04-screen-v2`, `05-scene-steam`, `06-setup`, `07-scene-stream`, `08-scene-creator`, `09-box` |
-| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen-v2`, `04-sports`, `05-scene-living`, `06-setup`, `07-scene-gameday`, `08-scene-mancave`, `09-box` |
-| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main`, `02-hero`, `03-screen-v2`, `04-assets`, `05-scene-monitors`, `06-setup`, `07-scene-evening`, `08-scene-gift`, `09-box` |
+| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen-v3`, `04-services-v2`, `05-scene-alert`, `06-setup-v2`, `07-scene-codex`, `08-scene-private`, `09-box-v2` |
+| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms-v2`, `04-screen-v3`, `05-scene-steam`, `06-setup-v2`, `07-scene-stream`, `08-scene-creator`, `09-box-v2` |
+| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen-v3`, `04-sports-v2`, `05-scene-living`, `06-setup-v2`, `07-scene-gameday`, `08-scene-mancave`, `09-box-v2` |
+| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main`, `02-hero`, `03-screen-v3`, `04-assets-v2`, `05-scene-monitors`, `06-setup-v2`, `07-scene-evening`, `08-scene-gift`, `09-box-v2` |
 
 Superseded v1 slides still in the repo (not on the review page): codemeter
 `05-alerts`, `07-scene-desk`, `08-box`, `09-gift`; socialmeter `03-screen`, `04-steam`,
 `05-platforms`, `06-scene-stream`, `07-setup`, `08-box`, `09-gift`; sportsmeter
 `05-gameday`, `06-scene-living`, `07-setup`, `08-box`, `09-gift`.
+
+On 2026-12-17 the four slides per listing that carried fine print (screen, platforms /
+services / sports / assets, setup, box) were rebuilt for phones (~390 px wide): callout
+sublabels dropped, footnotes cut to one short line at about twice the size, fewer words
+per slide. The new files are `-v3` (screen) and `-v2` (the others); the `03-screen-v2`,
+`04-screen-v2`, `03-platforms`, `04-services`, `04-sports`, `04-assets`, `06-setup` and
+`09-box` they replace stay until no live listing uses them. The videos were not
+re-rendered.
 
 On 2026-12-16, 17 slides were patched **in place** (grey capture square in the bottom-right
 corner; doubled word on `pricedisplay/09-box`): these galleries are uploaded to Amazon by
