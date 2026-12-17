@@ -28,12 +28,13 @@ looks stale.)
 
 ## Size limit and headroom
 
-As of 2026-12-15 the tracked files are **136.9 MB**, **13.1 MB** under the documented
-150 MB. The new-filename rule means the repo only grows.
+As of 2026-12-17 the tracked files are **143.4 MB**, **6.6 MB** under the documented
+150 MB. The new-filename rule means the repo only grows: a full FBA gallery refresh
+(about 330 KB a slide) costs about 2.7 MB per listing.
 
 | Limit | Source | Status |
 |---|---|---|
-| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 13.1 MB left; largest file 8.8 MB |
+| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 6.6 MB left; largest file 8.8 MB |
 | 50 MB, file listing API | [data.jsdelivr.com](https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main) answers 403 for this repo | over; no feed uses the listing |
 
 A jsDelivr maintainer [wrote in 2023](https://github.com/jsdelivr/jsdelivr/issues/18544)
