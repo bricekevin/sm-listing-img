@@ -34,7 +34,7 @@ As of 2026-12-18 the tracked files are **146.5 MB**, **3.5 MB** under the docume
 
 | Limit | Source | Status |
 |---|---|---|
-| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 6.6 MB left; largest file 8.8 MB |
+| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 3.5 MB left; largest file 8.6 MB |
 | 50 MB, file listing API | [data.jsdelivr.com](https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main) answers 403 for this repo | over; no feed uses the listing |
 
 A jsDelivr maintainer [wrote in 2023](https://github.com/jsdelivr/jsdelivr/issues/18544)
