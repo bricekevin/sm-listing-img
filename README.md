@@ -28,8 +28,8 @@ looks stale.)
 
 ## Size limit and headroom
 
-As of 2026-12-17 the tracked files are **143.4 MB**, **6.6 MB** under the documented
-150 MB. The new-filename rule means the repo only grows: a full FBA gallery refresh
+As of 2026-12-18 the tracked files are **146.5 MB**, **3.5 MB** under the documented
+150 MB (the price display's 1.0.7 re-render added 4.8 MB). The new-filename rule means the repo only grows: a full FBA gallery refresh
 (about 330 KB a slide) costs about 2.7 MB per listing.
 
 | Limit | Source | Status |
@@ -118,7 +118,7 @@ Each listing has 9 slides `01`-`09` (Amazon gallery order) plus `video.mp4`. The
 | `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen-v3`, `04-services-v2`, `05-scene-alert`, `06-setup-v2`, `07-scene-codex`, `08-scene-private`, `09-box-v2` |
 | `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms-v2`, `04-screen-v3`, `05-scene-steam`, `06-setup-v2`, `07-scene-stream`, `08-scene-creator`, `09-box-v2` |
 | `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen-v3`, `04-sports-v2`, `05-scene-living`, `06-setup-v2`, `07-scene-gameday`, `08-scene-mancave`, `09-box-v2` |
-| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main`, `02-hero`, `03-screen-v3`, `04-assets-v2`, `05-scene-monitors`, `06-setup-v2`, `07-scene-evening`, `08-scene-gift`, `09-box-v2` |
+| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main-v2`, `02-hero-v2`, `03-screen-v4`, `04-assets-v3`, `05-scene-monitors-v2`, `06-setup-v3`, `07-scene-evening-v2`, `08-scene-gift-v2`, `09-box-v3` |
 
 Superseded v1 slides still in the repo (not on the review page): codemeter
 `05-alerts`, `07-scene-desk`, `08-box`, `09-gift`; socialmeter `03-screen`, `04-steam`,
@@ -132,6 +132,13 @@ per slide. The new files are `-v3` (screen) and `-v2` (the others); the `03-scre
 `04-screen-v2`, `03-platforms`, `04-services`, `04-sports`, `04-assets`, `06-setup` and
 `09-box` they replace stay until no live listing uses them. The videos were not
 re-rendered.
+
+On 2026-12-18 all nine price display slides and its video were re-rendered on the
+priceDisplay 1.0.7 price screen (price no longer runs into High/Low, timeframe on one
+line, long names shrink before the date): the new files are listed in the table above,
+and the slides they replace stay until the Amazon listing is re-uploaded. `video.mp4` was
+overwritten in place (it is uploaded by hand, and a second 8.6 MB copy would not fit
+the headroom).
 
 On 2026-12-16, 17 slides were patched **in place** (grey capture square in the bottom-right
 corner; doubled word on `pricedisplay/09-box`): these galleries are uploaded to Amazon by
