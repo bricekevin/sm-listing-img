@@ -130,8 +130,7 @@ services / sports / assets, setup, box) were rebuilt for phones (~390 px wide): 
 sublabels dropped, footnotes cut to one short line at about twice the size, fewer words
 per slide. The new files are `-v3` (screen) and `-v2` (the others); the `03-screen-v2`,
 `04-screen-v2`, `03-platforms`, `04-services`, `04-sports`, `04-assets`, `06-setup` and
-`09-box` they replace stay until no live listing uses them. The videos were not
-re-rendered.
+`09-box` they replace stay until no live listing uses them. The videos were re-rendered on 2026-12-19.
 
 On 2026-12-18 all nine price display slides and its video were re-rendered on the
 priceDisplay 1.0.7 price screen (price no longer runs into High/Low, timeframe on one
@@ -143,8 +142,13 @@ the headroom).
 On 2026-12-16, 17 slides were patched **in place** (grey capture square in the bottom-right
 corner; doubled word on `pricedisplay/09-box`): these galleries are uploaded to Amazon by
 hand and no feed links them, so the filenames stayed. A rebuild from
-`theClaw/marketing/fba/build_gallery.py` must not bring either defect back. The videos were
-not re-rendered.
+`theClaw/marketing/fba/build_gallery.py` must not bring either defect back.
+
+On 2026-12-19 the codeMeter, Social Meter and Sports Meter `video.mp4` were re-rendered from the
+current slides (`-v3`/`-v2`, no grey corner square, phone-readable text) with
+`theClaw/marketing/fba/build_video.py`, overwritten in place (hand-uploaded, no headroom for a
+second copy). The price display video was already re-rendered on 2026-12-18. The 17 slides patched
+in place on 2026-12-16 (PR #4) and these videos must be re-uploaded by hand to the Amazon listings.
 
 ## Feeds (`feed/`)
 
