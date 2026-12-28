@@ -28,13 +28,23 @@ looks stale.)
 
 ## Size limit and headroom
 
-As of 2026-12-19 the tracked files are **148.6 MB**, **1.4 MB** under the documented
-150 MB (the 16 phone-readable hero and scene slides added 3.0 MB at JPEG quality 72). The new-filename rule means the repo only grows: a full FBA gallery refresh
-(about 330 KB a slide) costs about 2.7 MB per listing.
+As of 2026-12-28 the tracked files are **139.9 MB**, **10.1 MB** under the documented
+150 MB (the 2026-12-28 cleanup removed 24 superseded FBA slides, 8.7 MB; before it the repo was 148.6 MB).
+The new-filename rule means the repo only grows: a full FBA gallery refresh
+(about 330 KB a slide) costs about 2.7 MB per listing, so delete superseded slides (see
+"Cleanup rule") as part of each refresh.
+
+### Cleanup rule
+
+A slide may be deleted when it is not on `fba/index.html` and is not the generation
+directly before the current one in its slot. FBA slides are uploaded to Amazon by hand
+(Amazon keeps its own copy) and no feed links them, so a repo file is only needed to
+re-upload the previous version. Keep one previous generation per slot; delete the rest in
+the same PR that adds the refresh.
 
 | Limit | Source | Status |
 |---|---|---|
-| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 1.4 MB left; largest file 8.6 MB |
+| 150 MB per package, 20 MB per file | [jsDelivr README, Restrictions](https://github.com/jsdelivr/jsdelivr#restrictions) | 10.1 MB left; largest file 8.6 MB |
 | 50 MB, file listing API | [data.jsdelivr.com](https://data.jsdelivr.com/v1/packages/gh/bricekevin/sm-listing-img@main) answers 403 for this repo | over; no feed uses the listing |
 
 A jsDelivr maintainer [wrote in 2023](https://github.com/jsdelivr/jsdelivr/issues/18544)
@@ -115,15 +125,17 @@ Each listing has 9 slides `01`-`09` (Amazon gallery order) plus `video.mp4`. The
 
 | Subfolder | Listing | Current gallery (01 to 09) |
 |---|---|---|
-| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero`, `03-screen-v3`, `04-services-v2`, `05-scene-alert`, `06-setup-v2`, `07-scene-codex`, `08-scene-private`, `09-box-v2` |
-| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero`, `03-platforms-v2`, `04-screen-v3`, `05-scene-steam`, `06-setup-v2`, `07-scene-stream`, `08-scene-creator`, `09-box-v2` |
-| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero`, `03-screen-v3`, `04-sports-v2`, `05-scene-living`, `06-setup-v2`, `07-scene-gameday`, `08-scene-mancave`, `09-box-v2` |
-| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main-v2`, `02-hero-v2`, `03-screen-v4`, `04-assets-v3`, `05-scene-monitors-v2`, `06-setup-v3`, `07-scene-evening-v2`, `08-scene-gift-v2`, `09-box-v3` |
+| `fba/codemeter/` | codeMeter (Claude + Codex) | `01-main`, `02-hero-v2`, `03-screen-v3`, `04-services-v2`, `05-scene-alert-v2`, `06-setup-v2`, `07-scene-codex-v2`, `08-scene-private-v2`, `09-box-v2` |
+| `fba/socialmeter/` | Social Meter | `01-main`, `02-hero-v2`, `03-platforms-v2`, `04-screen-v3`, `05-scene-steam-v2`, `06-setup-v2`, `07-scene-stream-v2`, `08-scene-creator-v2`, `09-box-v2` |
+| `fba/sportsmeter/` | Sports Meter | `01-main`, `02-hero-v2`, `03-screen-v3`, `04-sports-v2`, `05-scene-living-v2`, `06-setup-v2`, `07-scene-gameday-v2`, `08-scene-mancave-v2`, `09-box-v2` |
+| `fba/pricedisplay/` | Stock & Crypto Price Display (existing ASIN B0FQ4BW7LF, refresh) | `01-main-v2`, `02-hero-v3`, `03-screen-v4`, `04-assets-v3`, `05-scene-monitors-v3`, `06-setup-v3`, `07-scene-evening-v3`, `08-scene-gift-v3`, `09-box-v3` |
 
-Superseded v1 slides still in the repo (not on the review page): codemeter
-`05-alerts`, `07-scene-desk`, `08-box`, `09-gift`; socialmeter `03-screen`, `04-steam`,
-`05-platforms`, `06-scene-stream`, `07-setup`, `08-box`, `09-gift`; sportsmeter
-`05-gameday`, `06-scene-living`, `07-setup`, `08-box`, `09-gift`.
+On 2026-12-28, 24 superseded slides that no page uses were deleted: v1 slides with no
+successor in their slot (`05-alerts`, `07-scene-desk`, `08-box`, `09-gift` and the like) and the
+generations two back (`03-screen`, `04-assets`, `07-scene-evening`). One previous generation per
+slot stays (v1 `02-hero`, `05-scene-*`, `09-box` and similar; `03-screen-v2`, `04-screen-v2`; the
+price display `-v2` screens and assets) so the Amazon listing can be re-uploaded from them.
+Delete those when the next refresh lands.
 
 On 2026-12-17 the four slides per listing that carried fine print (screen, platforms /
 services / sports / assets, setup, box) were rebuilt for phones (~390 px wide): callout
