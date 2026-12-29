@@ -116,7 +116,7 @@ reddit, etsy, steam, bluesky, npm (in that order).
 | `codemeter-codex/` | codeMeter, OpenAI Codex edition, WooCommerce (2026-09-14) | Same finish composites as a platform folder plus `main-white-<color>-<power>.jpg` white-background primaries, `hero-blue`, `alert`, `blue-alert`, `login`, `pace`, `desk-evening`, `home-office`. Used by `woo_codex.csv`. |
 | `codemeter-setup/` | codeMeter setup page on the WooCommerce site (WordPress) | `wordpress.html`: the setup page body, pasted into a WordPress Custom HTML (`wp:html`) block. PNG screens: device screens (`codex_*`, `usage_*`, `wifi_error`, `onboard*`), portal setup screens (`portal_setup_*`), firmware 0.5.0 setup choices (`fw_*`, 2026-10-31). The page loads these from the CDN. |
 | `fba/` | Amazon FBA listings, review page on Pages | `index.html` is the review page (titles, bullets, search terms, gallery, video). One subfolder per listing, see below. |
-| `feed/` | Amazon flat files, Inventory Loader, WooCommerce CSV imports | See Feeds. |
+| `feed/` | (private, gitignored) Amazon flat files, Inventory Loader, WooCommerce CSV imports | See Feeds. |
 
 ### `fba/` galleries (Amazon FBA, 2026-10-17)
 
@@ -171,6 +171,13 @@ Social Meter and Sports Meter; `02-hero-v3`, `05-scene-monitors-v3`, `07-scene-e
 `08-scene-gift-v3` for the price display.
 
 ## Feeds (`feed/`)
+
+**Not in this repo since 2026-12-28.** This repo is public, and the feeds carry the
+Amazon contributor id, marketplace ids, SKUs and prices. `feed/` is gitignored; the
+files live in the private checkout `~/GIT/sm-listing-img-private/feed/`. They stay in
+the git history of this public repo (no rewrite was done), so treat the ids as known.
+Pages that load images from jsDelivr pin a commit SHA, not `@main`
+(`codemeter-setup/wordpress.html`). The table below is the record of what each file was.
 
 Dates are the commit date from `git log` (the day the file was made for upload; the
 exact upload time to Seller Central / WordPress is not recorded). Status is read from
