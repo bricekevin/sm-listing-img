@@ -162,6 +162,14 @@ current slides (`-v3`/`-v2`, no grey corner square, phone-readable text) with
 second copy). The price display video was already re-rendered on 2026-12-18. The 17 slides patched
 in place on 2026-12-16 (PR #4) and these videos must be re-uploaded by hand to the Amazon listings.
 
+The videos do not need another render for the 2026-12-19 phone-readable hero and scene slides
+(PR #9): `build_video.py` uses only the `03`, `04` and `06` slides, the white `01-main` and raw
+scene photos with no text chips, never `02-hero` or the `05`/`07`/`08` scene slides (checked
+2026-12-28 on frames of the codeMeter and price display videos). What still needs a hand upload to
+Amazon are the 16 hero and scene slides: `02-hero-v2` and `05`/`07`/`08` scene `-v2` for codeMeter,
+Social Meter and Sports Meter; `02-hero-v3`, `05-scene-monitors-v3`, `07-scene-evening-v3` and
+`08-scene-gift-v3` for the price display.
+
 ## Feeds (`feed/`)
 
 Dates are the commit date from `git log` (the day the file was made for upload; the
