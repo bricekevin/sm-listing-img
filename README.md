@@ -170,6 +170,14 @@ Amazon are the 16 hero and scene slides: `02-hero-v2` and `05`/`07`/`08` scene `
 Social Meter and Sports Meter; `02-hero-v3`, `05-scene-monitors-v3`, `07-scene-evening-v3` and
 `08-scene-gift-v3` for the price display.
 
+On 2026-12-30 the full current 9-slide set (`01-main` to `09-box`, slots MAIN and PT01 to PT08) was
+uploaded to Seller Central Image Manager for codeMeter (B0HNF1YJDW) and price display (B0FQ4BW7LF);
+the live galleries there were an older kit (small text, outdated screens). Upload by Upload Images
+with files named `<ASIN>.MAIN.jpg`, `<ASIN>.PT01.jpg` ... `PT08.jpg`: this replaces a slot in place, and
+the slot upload buttons in Image Manager did not take a file. Social Meter (B0HNF221SX) and Sports
+Meter (B0HNDYW2Q5) are Closed with no stock and were left alone; upload them the same way when they
+are reactivated. The videos on Amazon were not touched.
+
 ## Feeds (`feed/`)
 
 **Not in this repo since 2026-12-28.** This repo is public, and the feeds carry the
